@@ -1,75 +1,105 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-public class Monster : MonoBehaviour
+using UnityEngine.SceneManagement;
+
+public class EnemyAI : MonoBehaviour
 {
+    public NavMeshAgent ai;
+    public List<Transform> destinations;
+    public Animator aiAnim;
+    public float walkSpeed, chaseSpeed, minIdleTime, maxIdleTime, idleTime, sightDistance, catchDistance, chaseTime, minChaseTime, maxChaseTime, jumpscareTime;
+    public bool walking, chasing;
     public Transform player;
-    public Transform[] points;
-    public LayerMask walls;
-    public float sightRange = 15f;
-    public float fov = 100f;
-    public float walkSpeed = 2f;
-    public float runSpeed = 5f;
-    public float forgetTime = 3f;
-    NavMeshAgent agent;
-    int cur = 0;
-    bool chasing = false;
-    float lostTimer = 0;
-    Vector3 lastSeen;
+    Transform currentDest;
+    Vector3 dest;
+    int randNum;
+    public int destinationAmount;
+    public Vector3 rayCastOffset;
+    public string deathScene;
+
     void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
-        if (player == null)
-            player = GameObject.FindWithTag("Player").transform;
-        agent.speed = walkSpeed;
-        if (points.Length > 0)
-            agent.SetDestination(points[0].position);
+        walking = true;
+        randNum = Random.Range(0, destinations.Count);
+        currentDest = destinations[randNum];
     }
     void Update()
     {
-        bool sees = SeesPlayer();
-        if (sees)
+        Vector3 direction = (player.position - transform.position).normalized;
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position + rayCastOffset, direction, out hit, sightDistance))
         {
-            chasing = true;
-            lostTimer = 0;
-            lastSeen = player.position;
-            agent.speed = runSpeed;
-            agent.SetDestination(player.position);
-            if (Vector3.Distance(transform.position, player.position) < 1.5f)
+            if (hit.collider.gameObject.tag == "Player")
             {
-                Debug.Log("got you");
+                walking = false;
+                StopCoroutine("stayIdle");
+                StopCoroutine("chaseRoutine");
+                StartCoroutine("chaseRoutine");
+                chasing = true;
             }
         }
-        else if (chasing)
+        if (chasing == true)
         {
-            lostTimer += Time.deltaTime;
-            agent.SetDestination(lastSeen);
-            if (lostTimer > forgetTime)
+            dest = player.position;
+            ai.destination = dest;
+            ai.speed = chaseSpeed;
+            aiAnim.ResetTrigger("walk");
+            aiAnim.ResetTrigger("idle");
+            aiAnim.SetTrigger("sprint");
+            float distance = Vector3.Distance(player.position, ai.transform.position);
+            if (distance <= catchDistance)
             {
+                player.gameObject.SetActive(false);
+                aiAnim.ResetTrigger("walk");
+                aiAnim.ResetTrigger("idle");
+                aiAnim.ResetTrigger("sprint");
+                aiAnim.SetTrigger("jumpscare");
+                StartCoroutine(deathRoutine());
                 chasing = false;
-                agent.speed = walkSpeed;
-                NextPoint();
             }
         }
-        else
+        if (walking == true)
         {
-            if (points.Length > 0 && !agent.pathPending && agent.remainingDistance < 0.5f)
-                NextPoint();
+            dest = currentDest.position;
+            ai.destination = dest;
+            ai.speed = walkSpeed;
+            aiAnim.ResetTrigger("sprint");
+            aiAnim.ResetTrigger("idle");
+            aiAnim.SetTrigger("walk");
+            if (ai.remainingDistance <= ai.stoppingDistance)
+            {
+                aiAnim.ResetTrigger("sprint");
+                aiAnim.ResetTrigger("walk");
+                aiAnim.SetTrigger("idle");
+                ai.speed = 0;
+                StopCoroutine("stayIdle");
+                StartCoroutine("stayIdle");
+                walking = false;
+            }
         }
     }
-    bool SeesPlayer()
+    IEnumerator stayIdle()
     {
-        Vector3 eyes = transform.position + Vector3.up * 1.6f;
-        Vector3 dir = (player.position + Vector3.up) - eyes;
-        if (dir.magnitude > sightRange) return false;
-        if (Vector3.Angle(transform.forward, dir) > fov / 2) return false;
-        if (Physics.Raycast(eyes, dir.normalized, dir.magnitude, walls)) return false;
-        return true;
+        idleTime = Random.Range(minIdleTime, maxIdleTime);
+        yield return new WaitForSeconds(idleTime);
+        walking = true;
+        randNum = Random.Range(0, destinations.Count);
+        currentDest = destinations[randNum];
     }
-    void NextPoint()
+    IEnumerator chaseRoutine()
     {
-        if (points.Length == 0) return;
-        cur++;
-        if (cur >= points.Length) cur = 0;
-        agent.SetDestination(points[cur].position);
+        chaseTime = Random.Range(minChaseTime, maxChaseTime);
+        yield return new WaitForSeconds(chaseTime);
+        walking = true;
+        chasing = false;
+        randNum = Random.Range(0, destinations.Count);
+        currentDest = destinations[randNum];
+    }
+    IEnumerator deathRoutine()
+    {
+        yield return new WaitForSeconds(jumpscareTime);
+        SceneManager.LoadScene(deathScene);
     }
 }

@@ -27,6 +27,13 @@ But wait, you're not alone, something else is with you, can you outlive it?
 - Space: jump
 - F: toggle flashlight 
 - E: interact
+
+## AI declaration:
+
+- Debugging
+- Game Timer
+- HeadBob
+- More debugging
   
 ## Credits:
 
@@ -34,6 +41,8 @@ But wait, you're not alone, something else is with you, can you outlive it?
 - [terrain](https://youtu.be/ddy12WHqt-M?si=9ymYJBAzJZCfmahN)
 - [Sound effects](https://pixabay.com/sound-effects)
 - [Enemy script](https://youtu.be/YFhr-pPAkkI?si=V-qzDZ3GHlIw1df_)
+- [Win sound](https://youtu.be/BuvXJKNO-MU?si=JivYBqz-8EjUQRTr)
+- [Main Menu sound](https://youtu.be/EJ5h5vLEbqI?si=tau9OTCqsVBjzEvO)
   
   ---
 

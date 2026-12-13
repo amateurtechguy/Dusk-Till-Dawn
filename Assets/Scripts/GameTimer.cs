@@ -10,8 +10,8 @@ public class GameTimer : MonoBehaviour
     int startTime = 19 * 60;
     int endTime = 8 * 60;
     
-void Update()
-{
+    void Update()
+   {
     timer += Time.deltaTime;
     float progress = Mathf.Clamp01(timer / gameDuration);
     int totalMinutes = (int)Mathf.Lerp(
@@ -29,6 +29,7 @@ void Update()
         minute.ToString("00") + " " + period;
     if (progress >= 1f)
     {
+        enabled = false;
         clockText.text = "08:00 AM";
         SceneManager.LoadScene("Win");
     }

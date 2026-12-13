@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Win.unity
     guid: 1dce6cb79d7212c468a9c04f4894ae33
+  - enabled: 1
+    path: Assets/Scenes/Death.unity
+    guid: 56c7508e099f3094d8dd0af16175b7cb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

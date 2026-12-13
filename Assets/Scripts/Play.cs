@@ -4,6 +4,6 @@ public class Play : MonoBehaviour
 {
     public void PlayGame()
     {
-        SceneManager.LoadSceneAsync("Gameplay");
+        SceneManager.LoadSceneAsync("LoadingScreen");
     }
 }

@@ -5,6 +5,9 @@ You're on your way back home, the road is blocked so you take a "shortcut". On y
 But wait, you're not alone, something else is with you, can you outlive it?
 
 
+<img width="569" height="257" alt="image" src="https://github.com/user-attachments/assets/c6165048-cbe5-42c1-89f5-5d70426cc2bb" />
+
+
 ## Story: 
 
 - Base: A guy was heading back from work using a shortcut, his car lost fuel so now he is looking for a nearby gas station and some help in general, he finds out the gas station that was supposed to assist him is an abandoned one. Now he is looking for any kind of assistance, he finds a radio tower but he has to wait until dawn to be able to contact the authorities. Now he remains in survival mode, hiding from the monster lurking in the woods and trying his hardest not to fall victim to it.
